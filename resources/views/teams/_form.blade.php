@@ -2,7 +2,7 @@
 <div class="row g-3">
 
     <div class="col-12">
-        <label for="name" class="form-label fw-semibold">Team Name <span class="text-danger">*</span></label>
+        <label for="name" class="form-label">Team Name <span class="text-danger">*</span></label>
         <input type="text" name="name" id="name"
                value="{{ old('name', $team->name ?? '') }}"
                placeholder="e.g. Golden Eagles"
@@ -11,7 +11,7 @@
     </div>
 
     <div class="col-md-6">
-        <label for="sport" class="form-label fw-semibold">Sport <span class="text-danger">*</span></label>
+        <label for="sport" class="form-label">Sport <span class="text-danger">*</span></label>
         <input type="text" name="sport" id="sport"
                value="{{ old('sport', $team->sport ?? '') }}"
                placeholder="e.g. Basketball"
@@ -20,7 +20,7 @@
     </div>
 
     <div class="col-md-6">
-        <label for="coach" class="form-label fw-semibold">Head Coach <span class="text-danger">*</span></label>
+        <label for="coach" class="form-label">Head Coach <span class="text-danger">*</span></label>
         <input type="text" name="coach" id="coach"
                value="{{ old('coach', $team->coach ?? '') }}"
                placeholder="e.g. John Santos"
@@ -29,7 +29,7 @@
     </div>
 
     <div class="col-md-6">
-        <label for="players_count" class="form-label fw-semibold">Number of Players <span class="text-danger">*</span></label>
+        <label for="players_count" class="form-label">Number of Players <span class="text-danger">*</span></label>
         <input type="number" name="players_count" id="players_count" min="1"
                value="{{ old('players_count', $team->players_count ?? '') }}"
                placeholder="e.g. 12"
@@ -38,7 +38,7 @@
     </div>
 
     <div class="col-md-6">
-        <label for="status" class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
         <select name="status" id="status"
                 class="form-select @error('status') is-invalid @enderror">
             <option value="Active"   {{ old('status', $team->status ?? 'Active') === 'Active'   ? 'selected' : '' }}>Active</option>

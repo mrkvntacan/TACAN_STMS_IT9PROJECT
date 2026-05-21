@@ -5,6 +5,8 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite"
+        ,"render:diagrams": "npx @mermaid-js/mermaid-cli -i docs/diagrams/ERD.mmd -o docs/images/ERD.png && npx @mermaid-js/mermaid-cli -i docs/diagrams/login_flow.mmd -o docs/images/login_flow.png && npx @mermaid-js/mermaid-cli -i docs/diagrams/create_team_flow.mmd -o docs/images/create_team_flow.png && npx @mermaid-js/mermaid-cli -i docs/diagrams/tournament_flow.mmd -o docs/images/tournament_flow.png && npx @mermaid-js/mermaid-cli -i docs/diagrams/scheduling_flow.mmd -o docs/images/scheduling_flow.png",
+        "export:docx": "pandoc docs/business_case_and_specs.md -o docs/business_case_and_specs.docx --resource-path=docs:docs/images"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

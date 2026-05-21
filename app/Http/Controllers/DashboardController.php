@@ -1,18 +1,37 @@
 <?php
-
 namespace App\Http\Controllers;
 
+use App\Models\GameMatch;
 use App\Models\Team;
-use Illuminate\View\View;
+use App\Models\Tournament;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index()
     {
-        $totalTeams  = Team::count();
-        $activeTeams = Team::where('status', 'Active')->count();
-        $unreadMessages = \App\Models\ContactMessage::where('is_read', false)->count();
+        $user = auth()->user();
 
-        return view('dashboard', compact('totalTeams', 'activeTeams', 'unreadMessages'));
+        // Role-based redirects for different UX
+        if ($user->isTeamManager()) {
+            return redirect()->route('manager.dashboard');
+        }
+
+        if ($user->isSpectator()) {
+            return redirect()->route('matches.index');
+        }
+
+        // Admin sees full dashboard
+        $stats = [
+            'tournaments' => Tournament::count(),
+            'teams'       => Team::count(),
+            'matches'     => GameMatch::count(),
+            'users'       => User::count(),
+        ];
+
+        $recent_tournaments = Tournament::with('sport', 'teams', 'organizer')->latest()->take(5)->get();
+        $recent_teams       = Team::with('sport', 'players')->latest()->take(8)->get();
+
+        return view('dashboard', compact('stats', 'recent_tournaments', 'recent_teams'));
     }
 }
